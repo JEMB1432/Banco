@@ -8,7 +8,7 @@ public class Banco {
 
     public Banco(){}
 
-    public Banco(Cuenta cuenta){
+    public void agregarCuenta(Cuenta cuenta){
         this.cuentas.add(cuenta);
     }
 

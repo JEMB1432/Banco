@@ -4,26 +4,31 @@ public class Cuenta {
     private double saldo;
     private String nombre;
 
-    public Cuenta(String nombre, double saldo) {
+    public Cuenta(String nombre) {
         this.nombre = nombre;
-        this.saldo = saldo;
+        this.saldo = 0;
     }
 
-    public boolean depositar(double monto){
+    public void depositar(double monto){
         if(monto<=0){
-            return false;
+            System.out.println("*- Ingrese un monto valido");
         }else{
             saldo += monto;
-            return true;
+            System.out.println("*- Saldo depositado correctamente, Saldo: " + saldo);
         }
     }
 
-    public boolean retirar(double monto){
-        if(monto>0 && saldo>=monto){
+    public void retirar(double monto){
+        if(monto<=0){
+            System.out.println("*- Ingrese un monto valido");
+            return;
+        }
+
+        if(saldo>=monto){
             saldo -= monto;
-            return true;
+            System.out.println("*- Saldo retirado correctamente, Saldo: " + saldo);
         }else {
-            return false;
+            System.out.println("*- Saldo insuficiente");
         }
     }
 
